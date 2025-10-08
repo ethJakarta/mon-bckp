@@ -1,0 +1,15 @@
+# Docker
+*.log
+*.pid
+*.sock
+__pycache__/
+.env
+.DS_Store
+*.pyc
+*.pyo
+*.pyd
+.vscode/
+.idea/
+*/__pycache__/
+docker-compose.override.yml
+

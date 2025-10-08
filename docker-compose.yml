@@ -1,0 +1,21 @@
+services:
+  monitor:
+    build: ./monitor
+    volumes:
+      - ./data:/data
+      - /mnt/DC:/mnt/DC:ro  # mount backup folder (read-only)
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+
+    restart: always
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/data
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    restart: always
+
